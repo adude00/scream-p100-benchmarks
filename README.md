@@ -13,6 +13,14 @@
 
 Scream-P100 and BetterBench measure different workloads. Standard Nano was tested with MTP on; Nano-A with MTP off.
 
+### Baselines at `462854e`
+
+[Baseline reports](baselines/462854e/README.md) · Current speeds for deployments not covered by the update below, in **tokens/s**.
+
+| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill |
+|---|---:|---:|---:|
+| [Glimmer](baselines/462854e/glimmer/README.md) | 73.80 | 102.83 | 489.42 |
+
 ## Update `8d4999e`
 
 2026-12-30 · [`462854e`](https://github.com/Megla123/Scream-P100/commit/462854e0f9a7c4a9f26f3bb06a3dff5788570164) → [`8d4999e`](https://github.com/Megla123/Scream-P100/commit/8d4999e9860acabf9829afa1e2625f9d92425494) · [Full update report](updates/8d4999e/README.md)
