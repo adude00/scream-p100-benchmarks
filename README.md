@@ -12,12 +12,24 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 | [Mistral 5 Nano-A · MTP off](updates/8d4999e/mistral5-nano-a/README.md) | `8d4999e` | 75.13 | 82.51 | 1,457.23 | — |
 | [Mistral 5 Nano-A · MTP on (experimental)](experiments/20261231-nano-a-mtp/README.md) | `8d4999e` | 76.28 | 91.84 | 1,437.78 | — |
 | [Glimmer](baselines/462854e/glimmer/README.md) | `462854e` | 73.80 | 102.83 | 489.42 | — |
-| [Glimmer-A](baselines/462854e/glimmer-a/README.md) | `462854e` | 74.56 | 101.78 | 488.31 | — |
+| [Glimmer-A](updates/5b953d1/glimmer-a/README.md) | `5b953d1` | 91.72 | 134.90 | 487.50 | — |
 | [QFN · ESP off · normal Engram](baselines/462854e/qfn-esp-off/README.md) | `462854e` | 57.00 | 50.91 | 990.25 | — |
 | [QFN · ESP on · normal Engram](baselines/462854e/qfn/README.md) | `462854e` | 55.58 | 49.28 | 992.15 | — |
 | [QFN · ESP on · Q8_0 Engram](baselines/462854e/qfn-ple-q8/README.md) | `462854e` | 54.85 | 49.92 | 987.95 | — |
 
 — = not tested. Standard Nano uses MTP; Nano-A’s deployed profile leaves it off. The experimental row links to its own same-session MTP-off control. See the [baseline reports](baselines/462854e/README.md) and update comparisons below.
+
+## Update `5b953d1`
+
+2026-12-31 · [`462854e`](https://github.com/Megla123/Scream-P100/commit/462854e0f9a7c4a9f26f3bb06a3dff5788570164) → [`5b953d1`](https://github.com/Megla123/Scream-P100/commit/5b953d15ad66ac1fa1f270327ddcd2a4b8ca741b) · [Full update report](updates/5b953d1/README.md)
+
+Before → after, in **tokens/s**, with percentage change. BetterBench numbers come from the long test.
+
+| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
+|---|---:|---:|---:|---:|
+| [Glimmer-A](updates/5b953d1/glimmer-a/README.md) | 74.56 → 91.72 (+23.0%) | 101.78 → 134.90 (+32.5%) | 488.31 → 487.50 (−0.2%) | Not tested |
+
+Glimmer-A was promoted after the update improved decode and passed text and vision smoke checks. The comparison reuses the saved baseline for the same model and profile.
 
 ## Update `8d4999e`
 
