@@ -20,6 +20,10 @@ Scream-P100 and BetterBench measure different workloads. Standard Nano was teste
 | Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill |
 |---|---:|---:|---:|
 | [Glimmer](baselines/462854e/glimmer/README.md) | 73.80 | 102.83 | 489.42 |
+| [Glimmer-A](baselines/462854e/glimmer-a/README.md) | 74.56 | 101.78 | 488.31 |
+| [QFN · ESP off · normal Engram](baselines/462854e/qfn-esp-off/README.md) | 57.00 | 50.91 | 990.25 |
+| [QFN · ESP on · normal Engram](baselines/462854e/qfn/README.md) | 55.58 | 49.28 | 992.15 |
+| [QFN · ESP on · Q8_0 Engram](baselines/462854e/qfn-ple-q8/README.md) | 54.85 | 49.92 | 987.95 |
 
 ## Update `8d4999e`
 
