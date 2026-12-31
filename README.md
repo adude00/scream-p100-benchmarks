@@ -1,29 +1,22 @@
 # Scream-P100 benchmark results
 
-## Latest result
+## Current results
 
-2026-12-30 · Build [`8d4999e`](https://github.com/Megla123/Scream-P100/commit/8d4999e9860acabf9829afa1e2625f9d92425494) on **2× Tesla P100 PCIe 16 GiB**. All speeds are in **tokens/s**. Select a model for the full results.
+Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration for its full report.
 
-| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
-|---|---:|---:|---:|---:|
-| [Qwen4-35B-A3B](updates/8d4999e/qwen4/README.md) | 228.70 | 284.63 | 1,836.62 | 281.78 |
-| [Qwen4-A](updates/8d4999e/qwen4-a/README.md) | 236.87 | 276.11 | 1,844.76 | 278.44 |
-| [Mistral 5 Nano](updates/8d4999e/mistral5-nano/README.md) | 116.56 | 146.18 | 1,480.25 | Not tested |
-| [Mistral 5 Nano-A](updates/8d4999e/mistral5-nano-a/README.md) | 75.13 | 82.51 | 1,457.23 | Not tested |
+| Model / configuration | Engine commit | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
+|---|---|---:|---:|---:|---:|
+| [Qwen4-35B-A3B](updates/8d4999e/qwen4/README.md) | `8d4999e` | 228.70 | 284.63 | 1,836.62 | 281.78 |
+| [Qwen4-A](updates/8d4999e/qwen4-a/README.md) | `8d4999e` | 236.87 | 276.11 | 1,844.76 | 278.44 |
+| [Mistral 5 Nano](updates/8d4999e/mistral5-nano/README.md) | `8d4999e` | 116.56 | 146.18 | 1,480.25 | — |
+| [Mistral 5 Nano-A](updates/8d4999e/mistral5-nano-a/README.md) | `8d4999e` | 75.13 | 82.51 | 1,457.23 | — |
+| [Glimmer](baselines/462854e/glimmer/README.md) | `462854e` | 73.80 | 102.83 | 489.42 | — |
+| [Glimmer-A](baselines/462854e/glimmer-a/README.md) | `462854e` | 74.56 | 101.78 | 488.31 | — |
+| [QFN · ESP off · normal Engram](baselines/462854e/qfn-esp-off/README.md) | `462854e` | 57.00 | 50.91 | 990.25 | — |
+| [QFN · ESP on · normal Engram](baselines/462854e/qfn/README.md) | `462854e` | 55.58 | 49.28 | 992.15 | — |
+| [QFN · ESP on · Q8_0 Engram](baselines/462854e/qfn-ple-q8/README.md) | `462854e` | 54.85 | 49.92 | 987.95 | — |
 
-Scream-P100 and BetterBench measure different workloads. Standard Nano was tested with MTP on; Nano-A with MTP off.
-
-### Baselines at `462854e`
-
-[Baseline reports](baselines/462854e/README.md) · Current speeds for deployments not covered by the update below, in **tokens/s**.
-
-| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill |
-|---|---:|---:|---:|
-| [Glimmer](baselines/462854e/glimmer/README.md) | 73.80 | 102.83 | 489.42 |
-| [Glimmer-A](baselines/462854e/glimmer-a/README.md) | 74.56 | 101.78 | 488.31 |
-| [QFN · ESP off · normal Engram](baselines/462854e/qfn-esp-off/README.md) | 57.00 | 50.91 | 990.25 |
-| [QFN · ESP on · normal Engram](baselines/462854e/qfn/README.md) | 55.58 | 49.28 | 992.15 |
-| [QFN · ESP on · Q8_0 Engram](baselines/462854e/qfn-ple-q8/README.md) | 54.85 | 49.92 | 987.95 |
+— = not tested. Standard Nano was tested with MTP on; Nano-A with MTP off. See the [baseline reports](baselines/462854e/README.md) and update comparisons below.
 
 ## Update `8d4999e`
 
