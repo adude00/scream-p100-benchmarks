@@ -8,7 +8,7 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 |---|---|---:|---:|---:|---:|
 | [Qwen4-35B-A3B](updates/8d4999e/qwen4/README.md) | `8d4999e` | 228.70 | 284.63 | 1,836.62 | 281.78 |
 | [Qwen4-A](updates/8d4999e/qwen4-a/README.md) | `8d4999e` | 236.87 | 276.11 | 1,844.76 | 278.44 |
-| [Mistral 5 Nano](updates/8d4999e/mistral5-nano/README.md) | `8d4999e` | 116.56 | 146.18 | 1,480.25 | — |
+| [Mistral 5 Nano · CPU expert offload](updates/e10cb1f/mistral5-nano/README.md) | `e10cb1f` | 135.45 | 163.43 | 1,478.44 | — |
 | [Mistral 5 Nano-A · MTP off](updates/8d4999e/mistral5-nano-a/README.md) | `8d4999e` | 75.13 | 82.51 | 1,457.23 | — |
 | [Mistral 5 Nano-A · MTP on (experimental)](experiments/20261231-nano-a-mtp/README.md) | `8d4999e` | 76.28 | 91.84 | 1,437.78 | — |
 | [Glimmer](updates/5b953d1/glimmer/README.md) | `5b953d1` | 90.57 | 134.02 | 488.26 | — |
@@ -18,6 +18,18 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 | [QFN · ESP on · Q8_0 Engram](baselines/462854e/qfn-ple-q8/README.md) | `462854e` | 54.85 | 49.92 | 987.95 | — |
 
 — = not tested. Standard Nano uses MTP; Nano-A’s deployed profile leaves it off. The experimental row links to its own same-session MTP-off control. See the [baseline reports](baselines/462854e/README.md) and update comparisons below.
+
+## Update `e10cb1f`
+
+2026-12-31 · [`8d4999e`](https://github.com/Megla123/Scream-P100/commit/8d4999e9860acabf9829afa1e2625f9d92425494) → [`e10cb1f`](https://github.com/Megla123/Scream-P100/commit/e10cb1f6f5f4fc1752d6764265d5e707c5ef7f0c) · [Full update report](updates/e10cb1f/README.md)
+
+Before → after, in **tokens/s**, with percentage change. BetterBench numbers come from the long test.
+
+| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
+|---|---:|---:|---:|---:|
+| [Mistral 5 Nano · CPU expert offload](updates/e10cb1f/mistral5-nano/README.md) | 116.56 → 135.45 (+16.2%) | 146.18 → 163.43 (+11.8%) | 1,480.25 → 1,478.44 (−0.1%) | Not tested |
+
+Standard Nano was promoted with two CPU expert workers per GPU. On `e10cb1f` alone, enabling offload improved BetterBench long combined decode by **9.3%**. Nano-A was not changed.
 
 ## Update `5b953d1`
 
