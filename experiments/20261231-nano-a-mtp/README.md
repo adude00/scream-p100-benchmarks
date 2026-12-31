@@ -1,6 +1,6 @@
 # Nano-A with the stock MTP sidecar
 
-**Experimental — not the deployed default.** On 2026-12-31, both runs used the same abliterated NemoChonk weights, 262,144-token context profile, and [engine commit `8d4999e`](https://github.com/Megla123/Scream-P100/commit/8d4999e9860acabf9829afa1e2625f9d92425494). The on arm used the MTP sidecar shipped for standard NemoChonk Preview. See the [benchmark methodology](../../METHODOLOGY.md).
+**Historical experiment on the retired Nano-A**, which has since been replaced by [Chonk-A](../../updates/e10cb1f/chonk-a/README.md). On 2026-12-31, both runs used the same abliterated NemoChonk weights, 262,144-token context profile, and [engine commit `8d4999e`](https://github.com/Megla123/Scream-P100/commit/8d4999e9860acabf9829afa1e2625f9d92425494). The on arm used the MTP sidecar shipped for standard NemoChonk Preview. See the [benchmark methodology](../../METHODOLOGY.md).
 
 | Metric | MTP off (tok/s) | MTP on (tok/s) | Change |
 |---|---:|---:|---:|

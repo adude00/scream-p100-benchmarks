@@ -9,15 +9,14 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 | [Qwen4-35B-A3B](updates/8d4999e/qwen4/README.md) | `8d4999e` | 228.70 | 284.63 | 1,836.62 | 281.78 |
 | [Qwen4-A](updates/8d4999e/qwen4-a/README.md) | `8d4999e` | 236.87 | 276.11 | 1,844.76 | 278.44 |
 | [Mistral 5 Nano · CPU expert offload](updates/e10cb1f/mistral5-nano/README.md) | `e10cb1f` | 135.45 | 163.43 | 1,478.44 | — |
-| [Mistral 5 Nano-A · MTP off](updates/8d4999e/mistral5-nano-a/README.md) | `8d4999e` | 75.13 | 82.51 | 1,457.23 | — |
-| [Mistral 5 Nano-A · MTP on (experimental)](experiments/20261231-nano-a-mtp/README.md) | `8d4999e` | 76.28 | 91.84 | 1,437.78 | — |
+| [Chonk-A · CPU expert offload + MTP](updates/e10cb1f/chonk-a/README.md) | `e10cb1f` | 131.75 | 164.99 | 1,481.40 | — |
 | [Glimmer](updates/5b953d1/glimmer/README.md) | `5b953d1` | 90.57 | 134.02 | 488.26 | — |
 | [Glimmer-A](updates/5b953d1/glimmer-a/README.md) | `5b953d1` | 91.72 | 134.90 | 487.50 | — |
 | [QFN · ESP off · normal Engram](baselines/462854e/qfn-esp-off/README.md) | `462854e` | 57.00 | 50.91 | 990.25 | — |
 | [QFN · ESP on · normal Engram](baselines/462854e/qfn/README.md) | `462854e` | 55.58 | 49.28 | 992.15 | — |
 | [QFN · ESP on · Q8_0 Engram](baselines/462854e/qfn-ple-q8/README.md) | `462854e` | 54.85 | 49.92 | 987.95 | — |
 
-— = not tested. Standard Nano uses MTP; Nano-A’s deployed profile leaves it off. The experimental row links to its own same-session MTP-off control. See the [baseline reports](baselines/462854e/README.md) and update comparisons below.
+— = not tested. Standard Nano and Chonk-A use the stock MTP sidecar. Chonk-A replaces the retired Nano-A; the [earlier Nano-A MTP experiment](experiments/20261231-nano-a-mtp/README.md) is archived. See the [baseline reports](baselines/462854e/README.md) and update comparisons below.
 
 ## Engine and model details
 
@@ -28,8 +27,7 @@ These are the profiles used in the results above. The context column is the conf
 | Qwen4-35B-A3B | [`q4e`][engine-q4e] | [`UD-Q4_K_XL` · Unsloth][weights-qwen4] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Four-chat profile |
 | Qwen4-A | [`q4e`][engine-q4e] | [`UD-Q4_K_XL` · SC117 abliterated][weights-qwen4-a] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Four-chat profile |
 | Mistral 5 Nano · CPU expert offload | [`m5n`][engine-m5n] | [`MXFP4` experts, `Q8_0` dense weights · ggml-org][weights-nano] | — | Stock MTP sidecar | 262,144 | Two CPU expert workers per GPU |
-| Mistral 5 Nano-A · MTP off | [`m5n`][engine-m5n-old] | [`MXFP4` experts, `BF16` trunk · OBLITERATUS][weights-nano-a] | — | Off | 262,144 | Deployed Nano-A profile |
-| Mistral 5 Nano-A · MTP on (experimental) | [`m5n`][engine-m5n-old] | [`MXFP4` experts, `BF16` trunk · OBLITERATUS][weights-nano-a] | — | [Standard Nano MTP sidecar][weights-nano] | 262,144 | Same Nano-A weights; not the deployed default |
+| Chonk-A · CPU expert offload + MTP | [`m5n`][engine-m5n] | [`UD-Q4_K_XL` · Simplepotat (`MXFP4` experts, `Q8_0` dense weights)][weights-chonk-a] | — | [Standard Nano MTP sidecar][weights-nano] | 262,144 | Two CPU expert workers per GPU; replaces Nano-A |
 | Glimmer | [`mg`][engine-mg] | [`INT4-Q4_K` · Meta][weights-glimmer] | — | [DFlash 2 · `INT4-Q4_K`][weights-glimmer] | 262,144 | GPU peer-to-peer |
 | Glimmer-A | [`mg`][engine-mg] | [`UD-Q4_K_XL` · Huihui abliterated][weights-glimmer-a] | — | [Standard Glimmer DFlash 2 · `INT4-Q4_K`][weights-glimmer] | 262,144 | GPU peer-to-peer |
 | QFN · ESP off · normal Engram | [`strata-split-2`][engine-qfn] | [GSQ-RCO `IQ3_S` · ISTA-DASLab][weights-qfn] | `IQ4_NL` (stock) | MTP | 262,144 | Batch 2, host exchange; ESP off |
@@ -38,13 +36,12 @@ These are the profiles used in the results above. The context column is the conf
 
 [engine-q4e]: https://github.com/Megla123/Scream-P100/tree/8d4999e9860acabf9829afa1e2625f9d92425494/engine-q4e
 [engine-m5n]: https://github.com/Megla123/Scream-P100/tree/e10cb1f6f5f4fc1752d6764265d5e707c5ef7f0c/engine-m5n
-[engine-m5n-old]: https://github.com/Megla123/Scream-P100/tree/8d4999e9860acabf9829afa1e2625f9d92425494/engine-m5n
 [engine-mg]: https://github.com/Megla123/Scream-P100/tree/5b953d15ad66ac1fa1f270327ddcd2a4b8ca741b/engine-mg
 [engine-qfn]: https://github.com/Megla123/Scream-P100/tree/462854e0f9a7c4a9f26f3bb06a3dff5788570164/engine
 [weights-qwen4]: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/400b9113d44de8dfb8541a690aebbeaf8f597d3b/UD-Q4_K_XL
 [weights-qwen4-a]: https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/tree/4506910f25535c114bb2139213518677e6c1335e/UD-Q4_K_XL
 [weights-nano]: https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF/tree/f3fb9c7ea5b4f026692ac12c81666e7692a6ed2b
-[weights-nano-a]: https://huggingface.co/OBLITERATUS/NemoChonk-Nano-95B-A7B-OBLITERATED-GGUF/tree/9eabded56ae85e539cca61220dad859956e44feb
+[weights-chonk-a]: https://huggingface.co/Simplepotat/NemoChonk-Nano-95B-A7B-Preview-abliterated-GGUF/tree/b040cd268d72445ea2c600bbaf8302509019ba54/UD-Q4_K_XL
 [weights-glimmer]: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF/tree/916bf4e6737f6e99751310a7d4c569f21da516aa
 [weights-glimmer-a]: https://huggingface.co/huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF/tree/d3685fa8d3c0b98cef23ab6851b7c796dce00d6b
 [weights-qfn]: https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/tree/ed59f92082b1e93c0e96d60a8b11aab089b52f09
@@ -59,8 +56,9 @@ Before → after, in **tokens/s**, with percentage change. BetterBench numbers c
 | Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
 |---|---:|---:|---:|---:|
 | [Mistral 5 Nano · CPU expert offload](updates/e10cb1f/mistral5-nano/README.md) | 116.56 → 135.45 (+16.2%) | 146.18 → 163.43 (+11.8%) | 1,480.25 → 1,478.44 (−0.1%) | Not tested |
+| [Nano-A → Chonk-A](updates/e10cb1f/chonk-a/README.md) | 75.13 → 131.75 (+75.4%) | 82.51 → 164.99 (+100.0%) | 1,457.23 → 1,481.40 (+1.7%) | Not tested |
 
-Standard Nano was promoted with two CPU expert workers per GPU. On `e10cb1f` alone, enabling offload improved BetterBench long combined decode by **9.3%**. Nano-A was not changed.
+Standard Nano was promoted with two CPU expert workers per GPU; on `e10cb1f` alone, enabling offload improved its BetterBench long combined decode by **9.3%**. Chonk-A replaced Nano-A with new abliterated weights, two CPU expert workers per GPU, and the stock MTP sidecar. Its row compares the full deployments, not just the engine change.
 
 ## Update `5b953d1`
 
