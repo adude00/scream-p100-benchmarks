@@ -6,6 +6,7 @@ These are the promoted configurations. Before/after speeds are in tokens/s. Upst
 
 | Model | Scream-P100 fresh decode | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
 |---|---:|---:|---:|---:|
+| [Glimmer](glimmer/README.md) | 73.80 → 90.57 (+22.7%) | 102.83 → 134.02 (+30.3%) | 489.42 → 488.26 (−0.2%) | Not tested |
 | [Glimmer-A](glimmer-a/README.md) | 74.56 → 91.72 (+23.0%) | 101.78 → 134.90 (+32.5%) | 488.31 → 487.50 (−0.2%) | Not tested |
 
-Glimmer-A used the same abliterated weights, DFlash drafter, and 262,144-token context profile on both builds. Its saved baseline was reused. The new build passed chat and vision checks before promotion.
+For each variant, the weights, DFlash drafter, and 262,144-token context profile were unchanged, and the saved baseline was reused. Both new builds passed chat and vision checks before promotion.

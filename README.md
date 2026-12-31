@@ -11,7 +11,7 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 | [Mistral 5 Nano](updates/8d4999e/mistral5-nano/README.md) | `8d4999e` | 116.56 | 146.18 | 1,480.25 | — |
 | [Mistral 5 Nano-A · MTP off](updates/8d4999e/mistral5-nano-a/README.md) | `8d4999e` | 75.13 | 82.51 | 1,457.23 | — |
 | [Mistral 5 Nano-A · MTP on (experimental)](experiments/20261231-nano-a-mtp/README.md) | `8d4999e` | 76.28 | 91.84 | 1,437.78 | — |
-| [Glimmer](baselines/462854e/glimmer/README.md) | `462854e` | 73.80 | 102.83 | 489.42 | — |
+| [Glimmer](updates/5b953d1/glimmer/README.md) | `5b953d1` | 90.57 | 134.02 | 488.26 | — |
 | [Glimmer-A](updates/5b953d1/glimmer-a/README.md) | `5b953d1` | 91.72 | 134.90 | 487.50 | — |
 | [QFN · ESP off · normal Engram](baselines/462854e/qfn-esp-off/README.md) | `462854e` | 57.00 | 50.91 | 990.25 | — |
 | [QFN · ESP on · normal Engram](baselines/462854e/qfn/README.md) | `462854e` | 55.58 | 49.28 | 992.15 | — |
@@ -27,9 +27,10 @@ Before → after, in **tokens/s**, with percentage change. BetterBench numbers c
 
 | Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
 |---|---:|---:|---:|---:|
+| [Glimmer](updates/5b953d1/glimmer/README.md) | 73.80 → 90.57 (+22.7%) | 102.83 → 134.02 (+30.3%) | 489.42 → 488.26 (−0.2%) | Not tested |
 | [Glimmer-A](updates/5b953d1/glimmer-a/README.md) | 74.56 → 91.72 (+23.0%) | 101.78 → 134.90 (+32.5%) | 488.31 → 487.50 (−0.2%) | Not tested |
 
-Glimmer-A was promoted after the update improved decode and passed text and vision smoke checks. The comparison reuses the saved baseline for the same model and profile.
+Both variants were promoted after the update improved decode and passed text and vision smoke checks. Each comparison reuses the saved baseline for the same model and profile.
 
 ## Update `8d4999e`
 
