@@ -6,61 +6,86 @@
   <title>Scream-P100 benchmark reports</title>
   <style>
     :root { color-scheme: light dark; }
-    body { font: 1rem/1.55 system-ui, sans-serif; max-width: 62rem; margin: 3rem auto; padding: 0 1rem; }
+    body { font: 1rem/1.55 system-ui, sans-serif; max-width: 76rem; margin: 3rem auto; padding: 0 1rem; }
     .reports { overflow-x: auto; }
     table { border-collapse: collapse; width: 100%; }
     th, td { padding: .65rem; border-bottom: 1px solid GrayText; text-align: left; }
-    td { white-space: nowrap; }
+    th:not(:first-child), td { text-align: center; }
+    .comparison { table-layout: fixed; min-width: 24rem; }
+    .comparison col.metric { width: 18%; }
+    .comparison th.metric-heading, .comparison td { text-align: right; }
+    td { white-space: nowrap; font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body>
 <main>
   <h1>Scream-P100 benchmark reports</h1>
-  <p>Interactive BetterBench reports. See the <a href="https://github.com/adude00/scream-p100-benchmarks">results repository</a> for measured speed changes and the <a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/METHODOLOGY.md">benchmark methodology</a>.</p>
-  <h2>2026-12-31 · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/updates/e10cb1f">8d4999e → e10cb1f</a></h2>
+  <p>See the <a href="https://github.com/adude00/scream-p100-benchmarks">results repository</a> for model details and the <a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/METHODOLOGY.md">benchmark methodology</a>.</p>
+  <h2 id="current-results">Current results</h2>
+  <p>Tokens/s on 2× Tesla P100 PCIe 16 GiB. Select a number to open the full benchmark result. — = not tested.</p>
   <div class="reports">
-    <table aria-label="Mistral 5 Nano BetterBench report links">
-      <thead><tr><th scope="col">Model</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <table aria-label="Current results">
+      <thead><tr><th scope="col">Model / configuration</th><th scope="col">Engine commit</th><th scope="col">Scream-P100 fresh decode</th><th scope="col">BetterBench combined decode</th><th scope="col">BetterBench 16K-target prefill</th><th scope="col">BetterBench 4-request aggregate</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Mistral 5 Nano · CPU expert offload</th><td><a href="updates/e10cb1f/mistral5-nano/before/quick.html">Quick</a> · <a href="updates/e10cb1f/mistral5-nano/before/long.html">Longer</a></td><td><a href="updates/e10cb1f/mistral5-nano/after/quick.html">Quick</a> · <a href="updates/e10cb1f/mistral5-nano/after/long.html">Longer</a></td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/updates/8d4999e/qwen4/README.md">Qwen4-35B-A3B</a></th><td><code>8d4999e</code></td><td><a href="updates/8d4999e/qwen4/after/scream-native.json">228.70</a></td><td><a href="updates/8d4999e/qwen4/after/long.html">284.63</a></td><td><a href="updates/8d4999e/qwen4/after/long.html">1,836.62</a></td><td><a href="updates/8d4999e/qwen4/after/long.html">281.78</a></td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/updates/8d4999e/qwen4-a/README.md">Qwen4-A</a></th><td><code>8d4999e</code></td><td><a href="updates/8d4999e/qwen4-a/after/scream-native.json">236.87</a></td><td><a href="updates/8d4999e/qwen4-a/after/long.html">276.11</a></td><td><a href="updates/8d4999e/qwen4-a/after/long.html">1,844.76</a></td><td><a href="updates/8d4999e/qwen4-a/after/long.html">278.44</a></td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/updates/e10cb1f/mistral5-nano/README.md">Mistral 5 Nano · CPU expert offload</a></th><td><code>e10cb1f</code></td><td><a href="updates/e10cb1f/mistral5-nano/after/scream-native.json">135.45</a></td><td><a href="updates/e10cb1f/mistral5-nano/after/long.html">163.43</a></td><td><a href="updates/e10cb1f/mistral5-nano/after/long.html">1,478.44</a></td><td>—</td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/updates/8d4999e/mistral5-nano-a/README.md">Mistral 5 Nano-A · MTP off</a></th><td><code>8d4999e</code></td><td><a href="updates/8d4999e/mistral5-nano-a/after/scream-native.json">75.13</a></td><td><a href="updates/8d4999e/mistral5-nano-a/after/long.html">82.51</a></td><td><a href="updates/8d4999e/mistral5-nano-a/after/long.html">1,457.23</a></td><td>—</td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/experiments/20261231-nano-a-mtp/README.md">Mistral 5 Nano-A · MTP on (experimental)</a></th><td><code>8d4999e</code></td><td><a href="experiments/20261231-nano-a-mtp/on/scream-native.json">76.28</a></td><td><a href="experiments/20261231-nano-a-mtp/on/long.html">91.84</a></td><td><a href="experiments/20261231-nano-a-mtp/on/long.html">1,437.78</a></td><td>—</td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/updates/5b953d1/glimmer/README.md">Glimmer</a></th><td><code>5b953d1</code></td><td><a href="updates/5b953d1/glimmer/after/scream-native.json">90.57</a></td><td><a href="updates/5b953d1/glimmer/after/long.html">134.02</a></td><td><a href="updates/5b953d1/glimmer/after/long.html">488.26</a></td><td>—</td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/updates/5b953d1/glimmer-a/README.md">Glimmer-A</a></th><td><code>5b953d1</code></td><td><a href="updates/5b953d1/glimmer-a/after/scream-native.json">91.72</a></td><td><a href="updates/5b953d1/glimmer-a/after/long.html">134.90</a></td><td><a href="updates/5b953d1/glimmer-a/after/long.html">487.50</a></td><td>—</td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/baselines/462854e/qfn-esp-off/README.md">QFN · ESP off · normal Engram</a></th><td><code>462854e</code></td><td><a href="baselines/462854e/qfn-esp-off/scream-native.json">57.00</a></td><td><a href="baselines/462854e/qfn-esp-off/long.html">50.91</a></td><td><a href="baselines/462854e/qfn-esp-off/long.html">990.25</a></td><td>—</td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/baselines/462854e/qfn/README.md">QFN · ESP on · normal Engram</a></th><td><code>462854e</code></td><td><a href="baselines/462854e/qfn/scream-native.json">55.58</a></td><td><a href="baselines/462854e/qfn/long.html">49.28</a></td><td><a href="baselines/462854e/qfn/long.html">992.15</a></td><td>—</td></tr>
+        <tr><th scope="row"><a href="https://github.com/adude00/scream-p100-benchmarks/blob/main/baselines/462854e/qfn-ple-q8/README.md">QFN · ESP on · Q8_0 Engram</a></th><td><code>462854e</code></td><td><a href="baselines/462854e/qfn-ple-q8/scream-native.json">54.85</a></td><td><a href="baselines/462854e/qfn-ple-q8/long.html">49.92</a></td><td><a href="baselines/462854e/qfn-ple-q8/long.html">987.95</a></td><td>—</td></tr>
       </tbody>
     </table>
   </div>
-  <h2>2026-12-31 · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/updates/5b953d1">462854e → 5b953d1</a></h2>
+  <h2 id="update-comparisons">Update comparisons</h2>
+  <p>Before and after show BetterBench combined decode (tokens/s) from the long test.</p>
+  <h3>2026-12-31 · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/updates/e10cb1f">8d4999e → e10cb1f</a></h3>
   <div class="reports">
-    <table aria-label="Glimmer BetterBench report links">
-      <thead><tr><th scope="col">Model</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <table class="comparison" aria-label="BetterBench comparison for e10cb1f">
+      <colgroup><col><col class="metric"><col class="metric"></colgroup>
+      <thead><tr><th scope="col">Model</th><th scope="col" class="metric-heading">Before</th><th scope="col" class="metric-heading">After</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Glimmer</th><td><a href="updates/5b953d1/glimmer/before/quick.html">Quick</a> · <a href="updates/5b953d1/glimmer/before/long.html">Longer</a></td><td><a href="updates/5b953d1/glimmer/after/quick.html">Quick</a> · <a href="updates/5b953d1/glimmer/after/long.html">Longer</a></td></tr>
-        <tr><th scope="row">Glimmer-A</th><td><a href="updates/5b953d1/glimmer-a/before/quick.html">Quick</a> · <a href="updates/5b953d1/glimmer-a/before/long.html">Longer</a></td><td><a href="updates/5b953d1/glimmer-a/after/quick.html">Quick</a> · <a href="updates/5b953d1/glimmer-a/after/long.html">Longer</a></td></tr>
+        <tr><th scope="row">Mistral 5 Nano · CPU expert offload</th><td><a href="updates/e10cb1f/mistral5-nano/before/long.html">146.18</a></td><td><a href="updates/e10cb1f/mistral5-nano/after/long.html">163.43</a></td></tr>
       </tbody>
     </table>
   </div>
-  <h2>2026-12-30 · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/updates/8d4999e">462854e → 8d4999e</a></h2>
+  <h3>2026-12-31 · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/updates/5b953d1">462854e → 5b953d1</a></h3>
   <div class="reports">
-    <table aria-label="BetterBench report links">
-      <thead><tr><th scope="col">Model</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+    <table class="comparison" aria-label="BetterBench comparison for 5b953d1">
+      <colgroup><col><col class="metric"><col class="metric"></colgroup>
+      <thead><tr><th scope="col">Model</th><th scope="col" class="metric-heading">Before</th><th scope="col" class="metric-heading">After</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Qwen4-35B-A3B</th><td><a href="updates/8d4999e/qwen4/before/quick.html">Quick</a> · <a href="updates/8d4999e/qwen4/before/long.html">Longer</a></td><td><a href="updates/8d4999e/qwen4/after/quick.html">Quick</a> · <a href="updates/8d4999e/qwen4/after/long.html">Longer</a></td></tr>
-        <tr><th scope="row">Qwen4-35B-A3B Abliterated</th><td><a href="updates/8d4999e/qwen4-a/before/quick.html">Quick</a> · <a href="updates/8d4999e/qwen4-a/before/long.html">Longer</a></td><td><a href="updates/8d4999e/qwen4-a/after/quick.html">Quick</a> · <a href="updates/8d4999e/qwen4-a/after/long.html">Longer</a></td></tr>
-        <tr><th scope="row">Mistral 5 Nano</th><td><a href="updates/8d4999e/mistral5-nano/before/quick.html">Quick</a> · <a href="updates/8d4999e/mistral5-nano/before/long.html">Longer</a></td><td><a href="updates/8d4999e/mistral5-nano/after/quick.html">Quick</a> · <a href="updates/8d4999e/mistral5-nano/after/long.html">Longer</a></td></tr>
-        <tr><th scope="row">Mistral 5 Nano Abliterated</th><td><a href="updates/8d4999e/mistral5-nano-a/before/quick.html">Quick</a> · <a href="updates/8d4999e/mistral5-nano-a/before/long.html">Longer</a></td><td><a href="updates/8d4999e/mistral5-nano-a/after/quick.html">Quick</a> · <a href="updates/8d4999e/mistral5-nano-a/after/long.html">Longer</a></td></tr>
+        <tr><th scope="row">Glimmer</th><td><a href="updates/5b953d1/glimmer/before/long.html">102.83</a></td><td><a href="updates/5b953d1/glimmer/after/long.html">134.02</a></td></tr>
+        <tr><th scope="row">Glimmer-A</th><td><a href="updates/5b953d1/glimmer-a/before/long.html">101.78</a></td><td><a href="updates/5b953d1/glimmer-a/after/long.html">134.90</a></td></tr>
       </tbody>
     </table>
   </div>
-  <h2>Baselines · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/baselines/462854e">462854e</a></h2>
-  <ul>
-    <li>Glimmer: <a href="baselines/462854e/glimmer/quick.html">Quick</a> · <a href="baselines/462854e/glimmer/long.html">Longer</a></li>
-    <li>Glimmer-A: <a href="baselines/462854e/glimmer-a/quick.html">Quick</a> · <a href="baselines/462854e/glimmer-a/long.html">Longer</a></li>
-    <li>QFN · ESP off · normal Engram: <a href="baselines/462854e/qfn-esp-off/quick.html">Quick</a> · <a href="baselines/462854e/qfn-esp-off/long.html">Longer</a></li>
-    <li>QFN · ESP on · normal Engram: <a href="baselines/462854e/qfn/quick.html">Quick</a> · <a href="baselines/462854e/qfn/long.html">Longer</a></li>
-    <li>QFN · ESP on · Q8_0 Engram: <a href="baselines/462854e/qfn-ple-q8/quick.html">Quick</a> · <a href="baselines/462854e/qfn-ple-q8/long.html">Longer</a></li>
-  </ul>
+  <h3>2026-12-30 · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/updates/8d4999e">462854e → 8d4999e</a></h3>
+  <div class="reports">
+    <table class="comparison" aria-label="BetterBench comparison for 8d4999e">
+      <colgroup><col><col class="metric"><col class="metric"></colgroup>
+      <thead><tr><th scope="col">Model</th><th scope="col" class="metric-heading">Before</th><th scope="col" class="metric-heading">After</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Qwen4-35B-A3B</th><td><a href="updates/8d4999e/qwen4/before/long.html">153.41</a></td><td><a href="updates/8d4999e/qwen4/after/long.html">284.63</a></td></tr>
+        <tr><th scope="row">Qwen4-A</th><td><a href="updates/8d4999e/qwen4-a/before/long.html">154.89</a></td><td><a href="updates/8d4999e/qwen4-a/after/long.html">276.11</a></td></tr>
+        <tr><th scope="row">Mistral 5 Nano</th><td><a href="updates/8d4999e/mistral5-nano/before/long.html">101.97</a></td><td><a href="updates/8d4999e/mistral5-nano/after/long.html">146.18</a></td></tr>
+        <tr><th scope="row">Mistral 5 Nano-A</th><td><a href="updates/8d4999e/mistral5-nano-a/before/long.html">73.09</a></td><td><a href="updates/8d4999e/mistral5-nano-a/after/long.html">82.51</a></td></tr>
+      </tbody>
+    </table>
+  </div>
   <h2>Experiment · <a href="https://github.com/adude00/scream-p100-benchmarks/tree/main/experiments/20261231-nano-a-mtp">Nano-A with the stock MTP sidecar</a></h2>
-  <ul>
-    <li>MTP off: <a href="experiments/20261231-nano-a-mtp/off/quick.html">Quick</a> · <a href="experiments/20261231-nano-a-mtp/off/long.html">Longer</a></li>
-    <li>MTP on: <a href="experiments/20261231-nano-a-mtp/on/quick.html">Quick</a> · <a href="experiments/20261231-nano-a-mtp/on/long.html">Longer</a></li>
-  </ul>
+  <div class="reports">
+    <table class="comparison" aria-label="Nano-A MTP experiment">
+      <colgroup><col><col class="metric"><col class="metric"></colgroup>
+      <thead><tr><th scope="col">Model</th><th scope="col" class="metric-heading">MTP off (tok/s)</th><th scope="col" class="metric-heading">MTP on (tok/s)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Nano-A · BetterBench combined decode</th><td><a href="experiments/20261231-nano-a-mtp/off/long.html">82.90</a></td><td><a href="experiments/20261231-nano-a-mtp/on/long.html">91.84</a></td></tr>
+      </tbody>
+    </table>
+  </div>
 </main>
 </body>
 </html>
