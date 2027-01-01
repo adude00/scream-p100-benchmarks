@@ -6,7 +6,7 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 
 | Model / configuration | Engine commit | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
 |---|---|---:|---:|---:|---:|
-| [Qwen4-35B-A3B](updates/8d4999e/qwen4/README.md) | `8d4999e` | 228.70 | 284.63 | 1,836.62 | 281.78 |
+| [Qwen4-35B-A3B](updates/b2d90c0/qwen4/README.md) | `b2d90c0` | 254.91 | 304.48 | 2,207.33 | 339.89 |
 | [Qwen4-A](updates/8d4999e/qwen4-a/README.md) | `8d4999e` | 236.87 | 276.11 | 1,844.76 | 278.44 |
 | [Mistral 5 Nano · CPU expert offload](updates/e10cb1f/mistral5-nano/README.md) | `e10cb1f` | 135.45 | 163.43 | 1,478.44 | — |
 | [Chonk-A · CPU expert offload + MTP](updates/e10cb1f/chonk-a/README.md) | `e10cb1f` | 131.75 | 164.99 | 1,481.40 | — |
@@ -24,7 +24,7 @@ These are the profiles used in the results above. The context column is the conf
 
 | Model / configuration | Engine | Model quantization and source | Engram / PLE table | Drafter | Context (tokens) | Profile notes |
 |---|---|---|---|---|---:|---|
-| Qwen4-35B-A3B | [`q4e`][engine-q4e] | [`UD-Q4_K_XL` · Unsloth][weights-qwen4] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Four-chat profile |
+| Qwen4-35B-A3B | [`q4e`][engine-q4e-b2] | [`UD-Q4_K_XL` · Unsloth][weights-qwen4] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Updated P100 four-chat performance settings |
 | Qwen4-A | [`q4e`][engine-q4e] | [`UD-Q4_K_XL` · SC117 abliterated][weights-qwen4-a] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Four-chat profile |
 | Mistral 5 Nano · CPU expert offload | [`m5n`][engine-m5n] | [`MXFP4` experts, `Q8_0` dense weights · ggml-org][weights-nano] | — | Stock MTP sidecar | 262,144 | Two CPU expert workers per GPU |
 | Chonk-A · CPU expert offload + MTP | [`m5n`][engine-m5n] | [`UD-Q4_K_XL` · Simplepotat (`MXFP4` experts, `Q8_0` dense weights)][weights-chonk-a] | — | [Standard Nano MTP sidecar][weights-nano] | 262,144 | Two CPU expert workers per GPU; replaces Nano-A |
@@ -34,6 +34,7 @@ These are the profiles used in the results above. The context column is the conf
 | QFN · ESP on · normal Engram | [`strata-split-2`][engine-qfn] | [GSQ-RCO `IQ3_S` · ISTA-DASLab][weights-qfn] | `IQ4_NL` (stock) | MTP | 262,144 | Batch 2, host exchange; ESP on |
 | QFN · ESP on · Q8_0 Engram | [`strata-split-2`][engine-qfn] | [GSQ-RCO `IQ3_S` · ISTA-DASLab][weights-qfn] | [`Q8_0` replacement · Unsloth][weights-qfn-q8] | MTP | 262,144 | Batch 2, host exchange; ESP on |
 
+[engine-q4e-b2]: https://github.com/Megla123/Scream-P100/tree/b2d90c00b2b01b5601c9061bd548e28d989e1902/engine-q4e
 [engine-q4e]: https://github.com/Megla123/Scream-P100/tree/8d4999e9860acabf9829afa1e2625f9d92425494/engine-q4e
 [engine-m5n]: https://github.com/Megla123/Scream-P100/tree/e10cb1f6f5f4fc1752d6764265d5e707c5ef7f0c/engine-m5n
 [engine-mg]: https://github.com/Megla123/Scream-P100/tree/2b48195e86f40ee86df9f6cf2531ba11b91c6e05/engine-mg
@@ -46,6 +47,18 @@ These are the profiles used in the results above. The context column is the conf
 [weights-glimmer-a]: https://huggingface.co/huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF/tree/d3685fa8d3c0b98cef23ab6851b7c796dce00d6b
 [weights-qfn]: https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/tree/ed59f92082b1e93c0e96d60a8b11aab089b52f09
 [weights-qfn-q8]: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/blob/c44ea0139ac6abaff6900c8affd52073db893bb4/engram/Qwen3.8-Flash-Next-engram-Q8_0.gguf_file
+
+## Update `b2d90c0`
+
+2027-01-01 · [`8d4999e`](https://github.com/Megla123/Scream-P100/commit/8d4999e9860acabf9829afa1e2625f9d92425494) → [`b2d90c0`](https://github.com/Megla123/Scream-P100/commit/b2d90c00b2b01b5601c9061bd548e28d989e1902) · [Full update report](updates/b2d90c0/README.md)
+
+Before → after, in **tokens/s**, with percentage change. BetterBench numbers come from the long test.
+
+| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
+|---|---:|---:|---:|---:|
+| [Qwen4-35B-A3B](updates/b2d90c0/qwen4/README.md) | 228.70 → 254.91 (+11.5%) | 284.63 → 304.48 (+7.0%) | 1,836.62 → 2,207.33 (+20.2%) | 281.78 → 339.89 (+20.6%) |
+
+Only standard Qwen4 was promoted, using the updated P100 performance settings. Qwen4-A remains on `8d4999e`. The saved baseline was not rerun.
 
 ## Update `2b48195`
 
@@ -92,7 +105,7 @@ Standard Nano switched MTP on in this update, so its deltas describe the rollout
 
 - **2× Tesla P100 PCIe 16 GiB**, each on PCIe Gen3 ×8, with a 250 W configured cap per P100.
 - Intel Core i5-11400F, 64 GB DDR4-3467, MSI MEG Z490 UNIFY.
-- Ubuntu 24.04.5 LTS, Linux `7.0.0-56-generic`, CUDA 12.9 toolchain. NVIDIA `580.196.07` on earlier runs, `580.196.11` on the `2b48195` run.
+- Ubuntu 24.04.5 LTS, Linux `7.0.0-56-generic`, CUDA 12.9 toolchain. NVIDIA `580.196.07` on earlier runs, `580.196.11` on the `2b48195` and `b2d90c0` runs.
 - Model weights on a Linux NVMe SSD. The additional GTX 1080 Ti was not used for inference.
 
 See [methodology](METHODOLOGY.md) for both benchmark procedures. Each model page has a **Scream-P100 upstream benchmark** section for issue references; BetterBench numbers are listed separately.
