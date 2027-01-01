@@ -11,4 +11,6 @@ Before/after speeds are in tokens/s. Upstream fresh decode is from the pinned Sc
 | [Glimmer](glimmer/README.md) | 73.80 → 89.73 (+21.6%) | 102.83 → 140.06 (+36.2%) | 489.42 → 492.81 (+0.7%) | Not tested |
 | [Glimmer-A](glimmer-a/README.md) | 74.56 → 87.69 (+17.6%) | 101.78 → 130.77 (+28.5%) | 488.31 → 491.39 (+0.6%) | Not tested |
 
+**Elapsed time:** about **1 hour 31 minutes** for both variants (17:38–19:09 CET), including compilation, service switches, and smoke tests. Each candidate long test took about 40 minutes and each quick validation about 2 minutes. Neither baseline was rerun.
+
 Both comparisons reuse the saved `462854e` baselines. Weights, drafter and context stayed the same per variant. The NVIDIA driver was `580.196.07` for the baselines and `580.196.11` for the candidate. Both promoted variants passed chat, vision and tool-call smoke checks.
