@@ -7,7 +7,7 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 | Model / configuration | Engine commit | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
 |---|---|---:|---:|---:|---:|
 | [Qwen4-35B-A3B](updates/b2d90c0/qwen4/README.md) | `b2d90c0` | 254.91 | 304.48 | 2,207.33 | 339.89 |
-| [Qwen4-A](updates/8d4999e/qwen4-a/README.md) | `8d4999e` | 236.87 | 276.11 | 1,844.76 | 278.44 |
+| [Qwen4-A](updates/b2d90c0/qwen4-a/README.md) | `b2d90c0` | 243.59 | 276.27 | 2,207.18 | 325.69 |
 | [Mistral 5 Nano · CPU expert offload](updates/e10cb1f/mistral5-nano/README.md) | `e10cb1f` | 135.45 | 163.43 | 1,478.44 | — |
 | [Chonk-A · CPU expert offload + MTP](updates/e10cb1f/chonk-a/README.md) | `e10cb1f` | 131.75 | 164.99 | 1,481.40 | — |
 | [Glimmer](updates/2b48195/glimmer/README.md) | `2b48195` | 89.73 | 140.06 | 492.81 | — |
@@ -25,7 +25,7 @@ These are the profiles used in the results above. The context column is the conf
 | Model / configuration | Engine | Model quantization and source | Engram / PLE table | Drafter | Context (tokens) | Profile notes |
 |---|---|---|---|---|---:|---|
 | Qwen4-35B-A3B | [`q4e`][engine-q4e-b2] | [`UD-Q4_K_XL` · Unsloth][weights-qwen4] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Updated P100 four-chat performance settings |
-| Qwen4-A | [`q4e`][engine-q4e] | [`UD-Q4_K_XL` · SC117 abliterated][weights-qwen4-a] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Four-chat profile |
+| Qwen4-A | [`q4e`][engine-q4e-b2] | [`UD-Q4_K_XL` · SC117 abliterated][weights-qwen4-a] | `IQ4_NL` | Built-in MTP (`nextn`) | 786,432 | Updated P100 four-chat performance settings; manually promoted |
 | Mistral 5 Nano · CPU expert offload | [`m5n`][engine-m5n] | [`MXFP4` experts, `Q8_0` dense weights · ggml-org][weights-nano] | — | Stock MTP sidecar | 262,144 | Two CPU expert workers per GPU |
 | Chonk-A · CPU expert offload + MTP | [`m5n`][engine-m5n] | [`UD-Q4_K_XL` · Simplepotat (`MXFP4` experts, `Q8_0` dense weights)][weights-chonk-a] | — | [Standard Nano MTP sidecar][weights-nano] | 262,144 | Two CPU expert workers per GPU; replaces Nano-A |
 | Glimmer | [`mg`][engine-mg] | [`INT4-Q4_K` · Meta][weights-glimmer] | — | [DFlash 2 · `INT4-Q4_K`][weights-glimmer] | 262,144 | GPU peer-to-peer |
@@ -35,7 +35,6 @@ These are the profiles used in the results above. The context column is the conf
 | QFN · ESP on · Q8_0 Engram | [`strata-split-2`][engine-qfn] | [GSQ-RCO `IQ3_S` · ISTA-DASLab][weights-qfn] | [`Q8_0` replacement · Unsloth][weights-qfn-q8] | MTP | 262,144 | Batch 2, host exchange; ESP on |
 
 [engine-q4e-b2]: https://github.com/Megla123/Scream-P100/tree/b2d90c00b2b01b5601c9061bd548e28d989e1902/engine-q4e
-[engine-q4e]: https://github.com/Megla123/Scream-P100/tree/8d4999e9860acabf9829afa1e2625f9d92425494/engine-q4e
 [engine-m5n]: https://github.com/Megla123/Scream-P100/tree/e10cb1f6f5f4fc1752d6764265d5e707c5ef7f0c/engine-m5n
 [engine-mg]: https://github.com/Megla123/Scream-P100/tree/2b48195e86f40ee86df9f6cf2531ba11b91c6e05/engine-mg
 [engine-qfn]: https://github.com/Megla123/Scream-P100/tree/462854e0f9a7c4a9f26f3bb06a3dff5788570164/engine
@@ -57,8 +56,9 @@ Before → after, in **tokens/s**, with percentage change. BetterBench numbers c
 | Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
 |---|---:|---:|---:|---:|
 | [Qwen4-35B-A3B](updates/b2d90c0/qwen4/README.md) | 228.70 → 254.91 (+11.5%) | 284.63 → 304.48 (+7.0%) | 1,836.62 → 2,207.33 (+20.2%) | 281.78 → 339.89 (+20.6%) |
+| [Qwen4-A](updates/b2d90c0/qwen4-a/README.md) | 236.87 → 243.59 (+2.8%) | 276.11 → 276.27 (+0.1%) | 1,844.76 → 2,207.18 (+19.6%) | 278.44 → 325.69 (+17.0%) |
 
-Only standard Qwen4 was promoted, using the updated P100 performance settings. Qwen4-A remains on `8d4999e`. The saved baseline was not rerun.
+Both variants use the updated P100 performance settings. Standard Qwen4 passed the promotion gate. Qwen4-A was manually promoted after production smoke checks despite a **15.7% chat-decode regression**. The saved baselines were not rerun.
 
 ## Update `2b48195`
 
