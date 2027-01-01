@@ -1,4 +1,6 @@
-# Scream-P100 update `5b953d1`
+# Scream-P100 update `5b953d1` (archived)
+
+This interim Glimmer build was skipped as the stable release after the [Glimmer-A tool-name issue (#150)](https://github.com/Megla123/Scream-P100/issues/150). See the [replacement `462854e` → `2b48195` comparison](../2b48195/README.md).
 
 2026-12-31 · [`462854e`](https://github.com/Megla123/Scream-P100/commit/462854e0f9a7c4a9f26f3bb06a3dff5788570164) → [`5b953d1`](https://github.com/Megla123/Scream-P100/commit/5b953d15ad66ac1fa1f270327ddcd2a4b8ca741b). See the [project overview](../../README.md) for hardware and [methodology](../../METHODOLOGY.md) for test procedures.
 

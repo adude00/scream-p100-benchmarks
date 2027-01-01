@@ -10,8 +10,8 @@ Speeds in **tokens/s** on **2× Tesla P100 PCIe 16 GiB**. Select a configuration
 | [Qwen4-A](updates/8d4999e/qwen4-a/README.md) | `8d4999e` | 236.87 | 276.11 | 1,844.76 | 278.44 |
 | [Mistral 5 Nano · CPU expert offload](updates/e10cb1f/mistral5-nano/README.md) | `e10cb1f` | 135.45 | 163.43 | 1,478.44 | — |
 | [Chonk-A · CPU expert offload + MTP](updates/e10cb1f/chonk-a/README.md) | `e10cb1f` | 131.75 | 164.99 | 1,481.40 | — |
-| [Glimmer](updates/5b953d1/glimmer/README.md) | `5b953d1` | 90.57 | 134.02 | 488.26 | — |
-| [Glimmer-A](updates/5b953d1/glimmer-a/README.md) | `5b953d1` | 91.72 | 134.90 | 487.50 | — |
+| [Glimmer](updates/2b48195/glimmer/README.md) | `2b48195` | 89.73 | 140.06 | 492.81 | — |
+| [Glimmer-A](updates/2b48195/glimmer-a/README.md) | `2b48195` | 87.69 | 130.77 | 491.39 | — |
 | [QFN · ESP off · normal Engram](baselines/462854e/qfn-esp-off/README.md) | `462854e` | 57.00 | 50.91 | 990.25 | — |
 | [QFN · ESP on · normal Engram](baselines/462854e/qfn/README.md) | `462854e` | 55.58 | 49.28 | 992.15 | — |
 | [QFN · ESP on · Q8_0 Engram](baselines/462854e/qfn-ple-q8/README.md) | `462854e` | 54.85 | 49.92 | 987.95 | — |
@@ -36,7 +36,7 @@ These are the profiles used in the results above. The context column is the conf
 
 [engine-q4e]: https://github.com/Megla123/Scream-P100/tree/8d4999e9860acabf9829afa1e2625f9d92425494/engine-q4e
 [engine-m5n]: https://github.com/Megla123/Scream-P100/tree/e10cb1f6f5f4fc1752d6764265d5e707c5ef7f0c/engine-m5n
-[engine-mg]: https://github.com/Megla123/Scream-P100/tree/5b953d15ad66ac1fa1f270327ddcd2a4b8ca741b/engine-mg
+[engine-mg]: https://github.com/Megla123/Scream-P100/tree/2b48195e86f40ee86df9f6cf2531ba11b91c6e05/engine-mg
 [engine-qfn]: https://github.com/Megla123/Scream-P100/tree/462854e0f9a7c4a9f26f3bb06a3dff5788570164/engine
 [weights-qwen4]: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/tree/400b9113d44de8dfb8541a690aebbeaf8f597d3b/UD-Q4_K_XL
 [weights-qwen4-a]: https://huggingface.co/SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/tree/4506910f25535c114bb2139213518677e6c1335e/UD-Q4_K_XL
@@ -46,6 +46,19 @@ These are the profiles used in the results above. The context column is the conf
 [weights-glimmer-a]: https://huggingface.co/huihui-ai/Huihui-Muse-Glimmer-1.5-30B-abliterated-GGUF/tree/d3685fa8d3c0b98cef23ab6851b7c796dce00d6b
 [weights-qfn]: https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/tree/ed59f92082b1e93c0e96d60a8b11aab089b52f09
 [weights-qfn-q8]: https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF/blob/c44ea0139ac6abaff6900c8affd52073db893bb4/engram/Qwen3.8-Flash-Next-engram-Q8_0.gguf_file
+
+## Update `2b48195`
+
+2027-01-01 · [`462854e`](https://github.com/Megla123/Scream-P100/commit/462854e0f9a7c4a9f26f3bb06a3dff5788570164) → [`2b48195`](https://github.com/Megla123/Scream-P100/commit/2b48195e86f40ee86df9f6cf2531ba11b91c6e05) · [Full update report](updates/2b48195/README.md)
+
+Before → after, in **tokens/s**, with percentage change. BetterBench numbers come from the long test.
+
+| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
+|---|---:|---:|---:|---:|
+| [Glimmer](updates/2b48195/glimmer/README.md) | 73.80 → 89.73 (+21.6%) | 102.83 → 140.06 (+36.2%) | 489.42 → 492.81 (+0.7%) | Not tested |
+| [Glimmer-A](updates/2b48195/glimmer-a/README.md) | 74.56 → 87.69 (+17.6%) | 101.78 → 130.77 (+28.5%) | 488.31 → 491.39 (+0.6%) | Not tested |
+
+`5b953d1` was skipped as the stable release because of the [Glimmer-A tool-name issue (#150)](https://github.com/Megla123/Scream-P100/issues/150). Both variants now use the fixed `2b48195` build. The `462854e` baselines were reused, not rerun.
 
 ## Update `e10cb1f`
 
@@ -59,19 +72,6 @@ Before → after, in **tokens/s**, with percentage change. BetterBench numbers c
 | [Nano-A → Chonk-A](updates/e10cb1f/chonk-a/README.md) | 75.13 → 131.75 (+75.4%) | 82.51 → 164.99 (+100.0%) | 1,457.23 → 1,481.40 (+1.7%) | Not tested |
 
 Standard Nano was promoted with two CPU expert workers per GPU; on `e10cb1f` alone, enabling offload improved its BetterBench long combined decode by **9.3%**. Chonk-A replaced Nano-A with new abliterated weights, two CPU expert workers per GPU, and the stock MTP sidecar. Its row compares the full deployments, not just the engine change.
-
-## Update `5b953d1`
-
-2026-12-31 · [`462854e`](https://github.com/Megla123/Scream-P100/commit/462854e0f9a7c4a9f26f3bb06a3dff5788570164) → [`5b953d1`](https://github.com/Megla123/Scream-P100/commit/5b953d15ad66ac1fa1f270327ddcd2a4b8ca741b) · [Full update report](updates/5b953d1/README.md)
-
-Before → after, in **tokens/s**, with percentage change. BetterBench numbers come from the long test.
-
-| Model | [Scream-P100 fresh decode](https://github.com/Megla123/Scream-P100/blob/8d4999e9860acabf9829afa1e2625f9d92425494/bench/bench.py#L155-L163) | BetterBench combined decode | BetterBench 16K-target prefill | BetterBench 4-request aggregate |
-|---|---:|---:|---:|---:|
-| [Glimmer](updates/5b953d1/glimmer/README.md) | 73.80 → 90.57 (+22.7%) | 102.83 → 134.02 (+30.3%) | 489.42 → 488.26 (−0.2%) | Not tested |
-| [Glimmer-A](updates/5b953d1/glimmer-a/README.md) | 74.56 → 91.72 (+23.0%) | 101.78 → 134.90 (+32.5%) | 488.31 → 487.50 (−0.2%) | Not tested |
-
-Both variants were promoted after the update improved decode and passed text and vision smoke checks. Each comparison reuses the saved baseline for the same model and profile.
 
 ## Update `8d4999e`
 
@@ -92,7 +92,7 @@ Standard Nano switched MTP on in this update, so its deltas describe the rollout
 
 - **2× Tesla P100 PCIe 16 GiB**, each on PCIe Gen3 ×8, with a 250 W configured cap per P100.
 - Intel Core i5-11400F, 64 GB DDR4-3467, MSI MEG Z490 UNIFY.
-- Ubuntu 24.04.5 LTS, Linux `7.0.0-56-generic`, NVIDIA `580.196.07`, CUDA 12.9 toolchain.
+- Ubuntu 24.04.5 LTS, Linux `7.0.0-56-generic`, CUDA 12.9 toolchain. NVIDIA `580.196.07` on earlier runs, `580.196.11` on the `2b48195` run.
 - Model weights on a Linux NVMe SSD. The additional GTX 1080 Ti was not used for inference.
 
 See [methodology](METHODOLOGY.md) for both benchmark procedures. Each model page has a **Scream-P100 upstream benchmark** section for issue references; BetterBench numbers are listed separately.
